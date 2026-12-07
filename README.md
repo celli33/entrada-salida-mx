@@ -37,7 +37,7 @@ cd src-tauri && cargo test         # pruebas del backend y del reporte
 ## Generar instaladores
 
 - **macOS** (en una Mac): `pnpm tauri build` genera el `.app` y el `.dmg` en `src-tauri/target/release/bundle/`.
-- **Windows**: hay que compilar en Windows. En una PC con Windows (Rust, Node, pnpm y las Build Tools de Visual Studio)
-  se ejecuta `pnpm tauri build`, que genera los instaladores `.msi` y `.exe`.
-  La otra opción es subir el proyecto a GitHub y ejecutar el workflow **Build instaladores**
-  (`.github/workflows/build.yml`), que genera los instaladores de Windows y Mac como artifacts.
+- **Windows**: se compila en Windows (`pnpm tauri build` genera `.msi` y `.exe`).
+- **Release automático**: el workflow `.github/workflows/build.yml` se dispara al hacer push de un tag `v*`.
+  Compila en Windows y en macOS (universal) y publica un GitHub Release con los instaladores.
+  La versión se toma de `src-tauri/tauri.conf.json`, así que el tag debe coincidir con ella (`v0.0.1` ↔ `0.0.1`).
