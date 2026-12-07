@@ -47,7 +47,8 @@ p { margin: 0 0 12px; }
 /* ---------- Controles ---------- */
 
 label { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 14px; }
-label.check { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; color: var(--text); }
+label.check { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; font-size: 0.9rem; color: var(--text); }
+label.check input { flex: none; padding: 0; margin: 0; }
 input, select {
   font: inherit; color: var(--text); background: var(--surface);
   border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; min-width: 0;
@@ -134,7 +135,7 @@ tr.inactive td { color: var(--muted); }
 .action:hover:not(:disabled) { filter: brightness(1.08); }
 
 .success { text-align: center; }
-.check { width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; display: grid; place-items: center; }
+.success-icon { width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 50%; background: var(--ok); color: #fff; font-size: 3rem; display: grid; place-items: center; }
 .big-time { font-size: 2.6rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
 
 /* ---------- Administración ---------- */
@@ -157,3 +158,43 @@ tr.inactive td { color: var(--muted); }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 #toast.ok { background: var(--ok); }
 #toast.error { background: var(--danger); }
+
+/* ---------- Cumplimiento: bitácora, anulaciones, integridad ---------- */
+
+textarea { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; resize: vertical; }
+textarea:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
+.nowrap { white-space: nowrap; }
+.badge.warn { background: #d98a00; }
+.badge.bad { background: var(--danger); }
+.badge.action { background: var(--muted); }
+.badge.action.punch-create { background: var(--entrada); }
+.badge.action.punch-void { background: var(--danger); }
+.badge.action.worker-create, .badge.action.worker-update, .badge.action.worker-consent { background: var(--regreso_comida); }
+.badge.action.report-export, .badge.action.backup-manual { background: var(--salida); }
+tr.voided td { color: var(--muted); }
+tr.voided td:nth-child(-n+4) { text-decoration: line-through; }
+button.link { background: none; border: none; padding: 0; color: var(--primary); font-weight: 600; text-decoration: underline; font-size: 0.85rem; }
+
+.banner { padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; }
+.banner.bad { background: color-mix(in srgb, var(--danger) 14%, transparent); border: 1px solid var(--danger); }
+.banner a { color: inherit; font-weight: 700; }
+
+.integrity.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 7%, var(--surface)); }
+.integrity.bad { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); }
+.integrity code { word-break: break-all; }
+.problems { margin: 8px 0 12px; padding-left: 20px; color: var(--danger); }
+.result.bad { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+
+.who { font-size: 0.85rem; padding: 10px 12px; border-top: 1px solid var(--border); margin-bottom: 6px; }
+.kiosk-foot { display: flex; justify-content: center; gap: 10px; }
+.modal.wide { max-width: 680px; }
+.table-scroll { max-height: 55vh; overflow: auto; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; }
+.table-scroll th { background: var(--surface); }
+
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; align-items: start; }
+.grid2 .card { margin-bottom: 0; }
+table.mini { margin-bottom: 14px; border: 1px solid var(--border); border-radius: 8px; }
+table.mini th, table.mini td { padding: 6px 10px; font-size: 0.85rem; position: static; }
+table.mini tr.current td { font-weight: 700; background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.row-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+#new-worker .form-row { margin-bottom: 14px; }

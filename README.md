@@ -6,17 +6,39 @@ Hecha con Tauri 2 (Rust y TypeScript) y SQLite. Genera reportes en Excel.
 ## Uso
 
 - **Kiosco** (pantalla inicial): el trabajador escribe su número de empleado y su PIN, y elige la checada que le toca.
-  La secuencia del día es: Entrada → Salida a comer → Regreso de comida → Salida. La comida es opcional:
-  después de la entrada se puede checar directamente la salida.
-- **Administración** (botón ⚙): la contraseña inicial es `admin`. La app pide cambiarla la primera vez.
-  - *Trabajadores*: dar de alta, editar, cambiar el PIN y dar de baja.
-  - *Checadas*: consultar por rango de fechas y trabajador, capturar checadas manuales para olvidos y eliminar las equivocadas.
-  - *Reporte Excel*: elegir un rango (atajos para semana, quincena, mes, mes anterior y año) y, si se quiere, un trabajador.
-    El archivo trae la hoja **Detalle** (una fila por trabajador y día) y la hoja **Resumen** (totales por trabajador).
-  - *Ajustes*: cambiar la contraseña y ver dónde está la base de datos.
+  La secuencia es Entrada → Salida a comer → Regreso de comida → Salida. La comida es opcional.
+  En **Mis checadas** consulta sus registros de los últimos 31 días.
+- **Administración** (botón ⚙): se entra con usuario y contraseña. La primera vez son `admin` / `admin`,
+  y la app pide cambiar la contraseña.
+  - *Trabajadores*: alta, edición, cambio de PIN, baja (guarda la fecha) y constancia de acuerdo para imprimir y firmar.
+  - *Checadas*: consulta, checadas manuales con motivo obligatorio y anulación con motivo obligatorio.
+  - *Reporte Excel*: rango de fechas y trabajador. Trae las hojas Detalle, Semanal (jornada máxima y horas extra
+    al doble y al triple), Resumen, Bitácora y Verificación.
+  - *Bitácora*: todo lo que se hizo, quién lo hizo y cuándo, con verificación de integridad.
+  - *Administradores*: un usuario por persona, para saber quién hizo cada corrección.
+  - *Ajustes*: razón social, jornada semanal, respaldos y contraseña.
 
-**Horas trabajadas** = (salida − entrada) − (regreso − salida a comer).
-Los días sin salida, o con la comida a medias, aparecen como incompletos en el reporte.
+## Registro electrónico de jornada (art. 132 fr. XXXIV LFT)
+
+| Requisito | Cómo lo resuelve la app |
+|---|---|
+| Registro electrónico de inicio y fin por trabajador | Kiosco con número de empleado y PIN; la hora la pone el reloj del equipo |
+| Inviolable | Las checadas no se borran ni se editan; los triggers de SQLite lo impiden. Las correcciones se hacen con anulación y checada manual, siempre con motivo |
+| Trazable | Bitácora de solo inserción encadenada con SHA-256: quién, qué, cuándo y por qué |
+| Detección de alteraciones | `Verificar integridad` recalcula la cadena y la cruza con las checadas. El reporte incluye la huella y el estado |
+| Acuerdo con el trabajador (prueba plena) | Constancia imprimible y fecha de firma registrada |
+| Conservación (art. 804) | Nunca se borran registros; la baja guarda la fecha. Respaldo diario automático (se conservan 90) |
+| Entrega a la autoridad | Reporte Excel con hoja de Verificación y SHA-256 del archivo registrado en la bitácora |
+| Jornada 2026–2030 | Calendario 48 → 40 h y tope de horas extra al doble; se puede ajustar en Ajustes |
+| Reloj manipulado | Si el reloj del equipo retrocede, la checada se marca con alerta |
+
+**Limitaciones:**
+- La cadena hace evidente una edición directa al archivo, pero alguien con acceso al archivo y conocimientos técnicos podría
+  reconstruirla por completo. Para protegerte, guarda la huella que viene en cada reporte entregado: una bitácora
+  reescrita ya no coincidirá con ella.
+- La STPS aún no publica las disposiciones técnicas definitivas (se esperan para el 1-ene-2027).
+  Revisa esta tabla contra ellas cuando salgan, y consulta a tu asesor laboral.
+- Un turno que cruza la medianoche se cuenta como dos días.
 
 ## Base de datos
 
